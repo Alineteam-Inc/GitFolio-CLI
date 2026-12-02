@@ -49,7 +49,7 @@ Ships fast.
 
 | Score (out of 100) | Own work | Work with AI |
 | --- | ---: | ---: |
-| Agility | 72 | 75 |
+| Dev Speed | 72 | 75 |
 | Stability | 60 | - |
 | Contribution | - | - |
 | Adaptability | - | - |
@@ -121,7 +121,7 @@ Ships fast.
 
 | Score (out of 100) | |
 | --- | ---: |
-| Agility | 72 |
+| Dev Speed | 72 |
 | Stability | 60 |
 | Contribution | - |
 | Adaptability | - |
@@ -211,7 +211,7 @@ func TestPortfolio(t *testing.T) {
 	must(cmdPortfolio(dir, nil))
 	md, err := os.ReadFile(filepath.Join(work, "portfolio.md"))
 	must(err)
-	for _, want := range []string{"# Dev <Kim>\n", "**KEEPER**", "| Agility | 50 | - |", "| Language | Go | 2026-09 ~ 2026-09 | 0 | 1 |", "### app", "- Start\n"} {
+	for _, want := range []string{"# Dev <Kim>\n", "**KEEPER**", "| Dev Speed | 50 | - |", "| Language | Go | 2026-09 ~ 2026-09 | 0 | 1 |", "### app", "- Start\n"} {
 		if !strings.Contains(string(md), want) {
 			t.Errorf("portfolio.md has no %q:\n%s", want, md)
 		}
@@ -391,7 +391,7 @@ func TestPortfolioPageDesign(t *testing.T) {
 		`<html lang="ko">`, "<h1>Kim &#34;&lt;/style&gt;&lt;script&gt;x()&lt;/script&gt;</h1>", "Dev &amp; more", "&lt;b&gt;Hi&lt;/b&gt;",
 		`href="https://aline.team/s/a?b=1&amp;c=2"`, `href="https://github.com/devkim"`, "주 포지션 풀스택", "<small>Commits &lt;often&gt;.</small>",
 		"AI 81", "BUILDER", "app&lt;b&gt;", "An &lt;i&gt;app&lt;/i&gt;.", "<li>&lt;script&gt;alert(1)&lt;/script&gt;</li>", "Go 90%", "2025.11 – 진행 중",
-		"<b>1개(33%)</b>", "Claude Code", "More new files with AI.", "<td>old</td>", "1년", "리듬",
+		"<b>1개(33%)</b>", "Claude Code", "More new files with AI.", "<td>old</td>", "1년", "개발 속도",
 	} {
 		if !strings.Contains(page, want) {
 			t.Errorf("page has no %s", want)

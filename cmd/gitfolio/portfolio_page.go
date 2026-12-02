@@ -478,7 +478,7 @@ h2 small { letter-spacing: 0; font-weight: 400; font-size: 7.6pt; color: #8b949e
 .type .name span { font-weight: 400; font-size: 9.6pt; }
 .chips { display: flex; flex-wrap: wrap; gap: 3pt; margin-top: 4pt; }
 .chip { background: #f6f8fa; border-radius: 8pt; padding: 0.5pt 6pt; font-size: 8pt; }
-.score { display: grid; grid-template-columns: 5.4em 1fr 2em 3em; gap: 0 6pt; align-items: center; margin: 1.5pt 0; font-size: 8.6pt; }
+.score { display: grid; grid-template-columns: 8.2em 1fr 2em 3em; gap: 0 6pt; align-items: center; margin: 1.5pt 0; font-size: 8.6pt; }
 .score small { grid-column: 2 / 5; font-size: 7.2pt; color: #8b949e; }
 .bar { height: 5.5pt; background: #f6f8fa; border-radius: 3pt; overflow: hidden; }
 .bar u { display: block; height: 100%; background: #1a7f37; border-radius: 3pt; }

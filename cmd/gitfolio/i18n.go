@@ -1048,9 +1048,9 @@ var messages = map[string]map[string]string{
 		"ja": "登録したリポジトリはまだありません。`gitfolio add <パス>` で追加するか、`gitfolio init` で選んでください。\n",
 	},
 	"statsType": {
-		"en": "Developer type: %s (%d, made %s)\nDescription: %s\nHashtags: %s\nMain position: %s\nAgility: %s\nStability: %s\nContribution: %s\nAdaptability: %s\nConsistency: %s\nWith AI: %s\n",
-		"ko": "개발자 유형: %s (%d년, 산출 %s)\n설명: %s\n해시태그: %s\n주 포지션: %s\n리듬: %s\n견고함: %s\n기여: %s\n적응: %s\n꾸준: %s\nAI 활용 유형: %s\n",
-		"ja": "開発者タイプ: %s (%d年、算出 %s)\n説明: %s\nハッシュタグ: %s\n主なポジション: %s\nアジリティ: %s\n安定性: %s\n貢献: %s\n適応力: %s\n継続性: %s\nAI 活用タイプ: %s\n",
+		"en": "Developer type: %s (%d, made %s)\nDescription: %s\nHashtags: %s\nMain position: %s\nDev Speed: %s\nStability: %s\nContribution: %s\nAdaptability: %s\nConsistency: %s\nWith AI: %s\n",
+		"ko": "개발자 유형: %s (%d년, 산출 %s)\n설명: %s\n해시태그: %s\n주 포지션: %s\n개발 속도: %s\n코드 안정성: %s\n코드 기여도: %s\n기술 적응력: %s\n커밋 일관성: %s\nAI 활용 유형: %s\n",
+		"ja": "開発者タイプ: %s (%d年、算出 %s)\n説明: %s\nハッシュタグ: %s\n主なポジション: %s\n開発スピード: %s\nコードの安定性: %s\nコード貢献度: %s\n技術適応力: %s\nコミットの一貫性: %s\nAI 活用タイプ: %s\n",
 	},
 	"statsEmpty": {
 		"en": "aline.team has nothing to make a developer type from yet. Send commits first (`gitfolio sync`), then run `gitfolio stats` again.\n",
@@ -1469,14 +1469,14 @@ var messages = map[string]map[string]string{
 		"ja": "aline.team 検証済みプロフィール: %s",
 	},
 	"portfolioType": {
-		"en": "## Developer type\n\n**%s** · main position %s · %d, by aline.team\n%s| Score (out of 100) | Own work | Work with AI |\n| --- | ---: | ---: |\n| Agility | %s | %s |\n| Stability | %s | %s |\n| Contribution | %s | %s |\n| Adaptability | %s | %s |\n| Consistency | %s | %s |\n\nType with AI: %s\n",
-		"ko": "## 개발자 유형\n\n**%s** · 주 포지션 %s · %d년, aline.team 산출\n%s| 능력치 (100점 만점) | 직접 작업 | AI와 함께한 작업 |\n| --- | ---: | ---: |\n| 리듬 | %s | %s |\n| 견고함 | %s | %s |\n| 기여 | %s | %s |\n| 적응 | %s | %s |\n| 꾸준 | %s | %s |\n\nAI 활용 유형: %s\n",
-		"ja": "## 開発者タイプ\n\n**%s** · 主なポジション %s · %d年、aline.team 算出\n%s| 能力値(100点満点) | 自分の作業 | AI と一緒の作業 |\n| --- | ---: | ---: |\n| アジリティ | %s | %s |\n| 安定性 | %s | %s |\n| 貢献 | %s | %s |\n| 適応力 | %s | %s |\n| 継続性 | %s | %s |\n\nAI 活用タイプ: %s\n",
+		"en": "## Developer type\n\n**%s** · main position %s · %d, by aline.team\n%s| Score (out of 100) | Own work | Work with AI |\n| --- | ---: | ---: |\n| Dev Speed | %s | %s |\n| Stability | %s | %s |\n| Contribution | %s | %s |\n| Adaptability | %s | %s |\n| Consistency | %s | %s |\n\nType with AI: %s\n",
+		"ko": "## 개발자 유형\n\n**%s** · 주 포지션 %s · %d년, aline.team 산출\n%s| 능력치 (100점 만점) | 직접 작업 | AI와 함께한 작업 |\n| --- | ---: | ---: |\n| 개발 속도 | %s | %s |\n| 코드 안정성 | %s | %s |\n| 코드 기여도 | %s | %s |\n| 기술 적응력 | %s | %s |\n| 커밋 일관성 | %s | %s |\n\nAI 활용 유형: %s\n",
+		"ja": "## 開発者タイプ\n\n**%s** · 主なポジション %s · %d年、aline.team 算出\n%s| 能力値(100点満点) | 自分の作業 | AI と一緒の作業 |\n| --- | ---: | ---: |\n| 開発スピード | %s | %s |\n| コードの安定性 | %s | %s |\n| コード貢献度 | %s | %s |\n| 技術適応力 | %s | %s |\n| コミットの一貫性 | %s | %s |\n\nAI 活用タイプ: %s\n",
 	},
 	"portfolioTypeNoAI": {
-		"en": "## Developer type\n\n**%s** · main position %s · %d, by aline.team\n%s| Score (out of 100) | |\n| --- | ---: |\n| Agility | %s |\n| Stability | %s |\n| Contribution | %s |\n| Adaptability | %s |\n| Consistency | %s |\n",
-		"ko": "## 개발자 유형\n\n**%s** · 주 포지션 %s · %d년, aline.team 산출\n%s| 능력치 (100점 만점) | |\n| --- | ---: |\n| 리듬 | %s |\n| 견고함 | %s |\n| 기여 | %s |\n| 적응 | %s |\n| 꾸준 | %s |\n",
-		"ja": "## 開発者タイプ\n\n**%s** · 主なポジション %s · %d年、aline.team 算出\n%s| 能力値(100点満点) | |\n| --- | ---: |\n| アジリティ | %s |\n| 安定性 | %s |\n| 貢献 | %s |\n| 適応力 | %s |\n| 継続性 | %s |\n",
+		"en": "## Developer type\n\n**%s** · main position %s · %d, by aline.team\n%s| Score (out of 100) | |\n| --- | ---: |\n| Dev Speed | %s |\n| Stability | %s |\n| Contribution | %s |\n| Adaptability | %s |\n| Consistency | %s |\n",
+		"ko": "## 개발자 유형\n\n**%s** · 주 포지션 %s · %d년, aline.team 산출\n%s| 능력치 (100점 만점) | |\n| --- | ---: |\n| 개발 속도 | %s |\n| 코드 안정성 | %s |\n| 코드 기여도 | %s |\n| 기술 적응력 | %s |\n| 커밋 일관성 | %s |\n",
+		"ja": "## 開発者タイプ\n\n**%s** · 主なポジション %s · %d年、aline.team 算出\n%s| 能力値(100点満点) | |\n| --- | ---: |\n| 開発スピード | %s |\n| コードの安定性 | %s |\n| コード貢献度 | %s |\n| 技術適応力 | %s |\n| コミットの一貫性 | %s |\n",
 	},
 	"portfolioStack": {
 		"en": "## Tech stack\n\nFrom the first to the last commit of the repositories using each, as aline.team works it out.\n\n| Kind | Name | Period | Months | Repositories |\n| --- | --- | --- | ---: | ---: |\n",
@@ -1634,9 +1634,9 @@ var messages = map[string]map[string]string{
 		"ja": "AI ツールと一緒の作業だけで見ると %s タイプです。",
 	},
 	"pfScores": {
-		"en": "Agility|Stability|Contribution|Adaptability|Consistency",
-		"ko": "리듬|견고함|기여|적응|꾸준",
-		"ja": "アジリティ|安定性|貢献|適応力|継続性",
+		"en": "Dev Speed|Stability|Contribution|Adaptability|Consistency",
+		"ko": "개발 속도|코드 안정성|코드 기여도|기술 적응력|커밋 일관성",
+		"ja": "開発スピード|コードの安定性|コード貢献度|技術適応力|コミットの一貫性",
 	},
 	"pfLegend": {
 		"en": "Out of 100 · sentences by aline.team",
