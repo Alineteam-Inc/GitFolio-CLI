@@ -31,7 +31,7 @@
 ## 작업 규칙
 
 - 커밋은 **기능별로 나눠** 만들고 push한다. 메시지는 영어
-- 릴리스 버전은 Semantic Versioning(`MAJOR.MINOR.PATCH`, 지금은 `0.y.z`): 새 기능 = MINOR, 버그 수정 = PATCH. 정식 1.0 전에는 `0.y.z`
+- 릴리스 버전은 Semantic Versioning(`MAJOR.MINOR.PATCH`, 1.0.0부터 정식 버전): 호환을 깨는 변경 = MAJOR, 새 기능 = MINOR, 버그 수정 = PATCH
 - 확인: `gofmt -l ./cmd`, `for os in darwin linux windows; do GOOS=$os go vet ./...; done`, `go test ./...`
 - 화면 문구는 `cmd/gitfolio/i18n.go`에 en·ko·ja를 함께 넣는다 (`TestMessagesComplete`, `TestMessageVerbsMatch`). 출력 모양: 터미널에서는 Inquirer.js 형식(질문 `?`, 결과 `✔`, 경고 `⚠`, 오류 `✖`, 안내 `ℹ`, 색), 그 밖에서는 `GitFolio :`·`? `. 문단 사이 빈 줄 하나 (설계 기록 7.1)
 - **소스 빌드(`go install`, 버전 `dev`)는 데이터 폴더가 따로다** (`gitfolio-dev`, 릴리스는 `gitfolio`). 원래 Mac의 실제 사용은 brew 릴리스(운영), 소스 빌드는 `~/go/bin/gitfolio-dev`로 설치해 dev 서버 테스트에 쓴다
