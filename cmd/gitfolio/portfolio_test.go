@@ -625,3 +625,22 @@ func TestPortfolioForAITools(t *testing.T) {
 		}
 	}
 }
+
+// More repositories than two pages hold: the table lists the ones with the most commits, and counts the rest.
+func TestPortfolioPageCountsTheRest(t *testing.T) {
+	var repos []Repo
+	var commits []Commit
+	for i := range 3 + othersShown + 2 { // three are featured, and two more than the table lists
+		id := fmt.Sprint("r", i)
+		repos = append(repos, Repo{ID: id, Name: id})
+		for j := range 20 - i {
+			commits = append(commits, Commit{Repo: id, Hash: fmt.Sprint(id, j), Date: "2026-09-01T12:00:00Z", CreationType: creationHuman})
+		}
+	}
+	page := newPortfolio("en", time.Date(2026, 12, 2, 0, 0, 0, 0, time.UTC), portfolioSettings{}, devTypeCache{}, repos, commits, nil).page()
+	last, left := fmt.Sprint("<td>r", 3+othersShown-1, "</td>"), fmt.Sprint("<td>r", 3+othersShown, "</td>")
+	rest := fmt.Sprintf("and 2 more repositories with %d commits", 20-(3+othersShown)+20-(3+othersShown+1))
+	if !strings.Contains(page, last) || strings.Contains(page, left) || !strings.Contains(page, rest) {
+		t.Errorf("the table of other repositories lacks %s, has %s, or does not say %q:\n%s", last, left, rest, page[strings.Index(page, "<table>"):])
+	}
+}

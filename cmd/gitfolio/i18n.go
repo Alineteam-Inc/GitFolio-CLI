@@ -1668,6 +1668,11 @@ var messages = map[string]map[string]string{
 		"ko": "주요 프로젝트",
 		"ja": "主なプロジェクト",
 	},
+	"pfMore": {
+		"en": "and %d more repositories with %s commits",
+		"ko": "그 밖에 저장소 %d개, 커밋 %s개",
+		"ja": "ほかにリポジトリ %d 件、コミット %s 件",
+	},
 	"pfOthers": {
 		"en": "Other repositories",
 		"ko": "그 밖의 저장소",

@@ -176,7 +176,18 @@ func (p portfolioDoc) page() string {
 		cols := strings.Split(tr(lang, "pfColumns"), "|")
 		w("<h2>%s</h2>\n<table><tr><th>%s</th><th>%s</th><th>%s</th><th class=\"num\">%s</th></tr>\n",
 			t(map[bool]string{true: "pfOthers", false: "pfRepos"}[len(p.featured) > 0]), cols[0], cols[1], cols[2], cols[3])
-		for _, en := range p.others {
+		// Two pages hold so many: the ones with the most commits, in the same order, and the rest in a line.
+		shown, more, moreCommits := p.others, 0, 0
+		if len(shown) > othersShown {
+			top := slices.Clone(p.others)
+			slices.SortStableFunc(top, func(a, b portfolioEntry) int { return cmp.Compare(b.s.commits, a.s.commits) })
+			left := map[string]bool{}
+			for _, en := range top[othersShown:] {
+				left[en.r.ID], more, moreCommits = true, more+1, moreCommits+en.s.commits
+			}
+			shown = slices.DeleteFunc(slices.Clone(p.others), func(en portfolioEntry) bool { return left[en.r.ID] })
+		}
+		for _, en := range shown {
 			name := e(en.r.Name)
 			if where := en.where(); where != "" {
 				name += ` <span class="faint">· ` + e(where) + "</span>"
@@ -184,6 +195,9 @@ func (p portfolioDoc) page() string {
 			w("<tr><td>%s</td><td>%s</td><td>%s</td><td class=\"num\">%s</td></tr>\n", name, when(en), e(en.mainLanguage()), thousands(en.s.commits))
 		}
 		b.WriteString("</table>\n")
+		if more > 0 {
+			w("<p class=\"note\">%s</p>\n", t("pfMore", more, thousands(moreCommits)))
+		}
 	}
 	if !p.set.HideAI && p.ai > 0 {
 		w("<h2>%s</h2>\n<div class=\"ai\"><div><p>%s</p>", t("pfAITools"),
@@ -201,7 +215,7 @@ func (p portfolioDoc) page() string {
 			agents := slices.SortedFunc(maps.Keys(p.agents), func(x, y string) int {
 				return cmp.Or(cmp.Compare(p.agents[y], p.agents[x]), cmp.Compare(x, y))
 			})
-			for _, a := range agents[:min(len(agents), 6)] {
+			for _, a := range agents[:min(len(agents), 5)] {
 				w(`<tr><td>%s</td><td class="num">%s</td></tr>`, e(agentTitle(a)), thousands(p.agents[a]))
 			}
 			b.WriteString("</table>")
@@ -428,6 +442,9 @@ func languageBar(lines map[string]int) (bar, shares string) {
 	}
 	return b.String() + "</span>", cmp.Or(strings.Join(words, " · "), "-")
 }
+
+// othersShown is how many repositories the table after the featured projects lists.
+const othersShown = 5
 
 // designFont are the fonts of the page, the text beside its pages' numbers too: each system's own, for the three languages.
 const designFont = `-apple-system, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", "Noto Sans KR", ` +
