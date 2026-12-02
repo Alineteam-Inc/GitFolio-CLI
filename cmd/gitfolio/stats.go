@@ -18,17 +18,35 @@ import (
 const devTypeFile = "devtype.json"
 
 type devTypeCache struct {
-	FetchedAt time.Time       `json:"fetchedAt"`
-	Year      int             `json:"year"`
-	Account   string          `json:"account"`        // the account it belongs to: another login fetches again
-	Lang      string          `json:"lang,omitempty"` // the language its texts are in: another one fetches again
-	Detail    devType         `json:"detail"`
-	answer    json.RawMessage // aline.team's whole answer when fetched now (its reasons too), not kept
+	FetchedAt time.Time `json:"fetchedAt"`
+	Year      int       `json:"year"`
+	Account   string    `json:"account"`        // the account it belongs to: another login fetches again
+	Lang      string    `json:"lang,omitempty"` // the language its texts are in: another one fetches again
+	Detail    devType   `json:"detail"`
+	// More is what the portfolio also shows of the answer.
+	More devTypeMore `json:"more,omitzero"`
+	// Form is devTypeForm in one saved with More: an earlier one is fetched again, once aline.team can be asked.
+	Form   int             `json:"form,omitempty"`
+	answer json.RawMessage // aline.team's whole answer when fetched now (its other reasons too), not kept
+}
+
+const devTypeForm = 1
+
+// devTypeMore is the account's name on aline.team, why each score is what it is and what working with AI
+// changes, in aline.team's sentences.
+type devTypeMore struct {
+	Username        string `json:"username,omitempty"`
+	AgilityWhy      string `json:"agilityReasoning,omitempty"`
+	StabilityWhy    string `json:"stabilityReasoning,omitempty"`
+	ContributionWhy string `json:"contributionReasoning,omitempty"`
+	AdaptabilityWhy string `json:"adaptabilityReasoning,omitempty"`
+	ConsistencyWhy  string `json:"consistencyReasoning,omitempty"`
+	AILeverage      string `json:"aiLeverageDescription,omitempty"`
 }
 
 // devType is what gitfolio stats shows of aline.team's developer type: the type, its five scores
-// (0-100) and the same for AI-assisted work. Only this is kept; the rest of aline.team's answer (the
-// account email, the share code, the reasons) is not.
+// (0-100) and the same for AI-assisted work. Only this and devTypeMore are kept; the rest of
+// aline.team's answer (the account email, the share code) is not.
 type devType struct {
 	Title        string `json:"devTypeTitle"`
 	Description  string `json:"devTypeDescription"`
@@ -98,17 +116,20 @@ func devTypeNow(dir, lang string, c *client, refresh bool) (cache devTypeCache, 
 	}
 	year := time.Now().Year()
 	saved = cache.Detail.Title != "" && cache.Year == year && cache.Account == c.creds.Email && cache.Lang == lang
-	if saved && !refresh {
+	if saved && !refresh && (cache.Form == devTypeForm || !c.loggedIn()) {
 		return cache, true, nil
 	}
 	if !c.ensureLogin() {
 		return cache, false, failure("loginFirst")
 	}
 	var d devType
+	var more devTypeMore
 	var answer json.RawMessage
 	err = c.call("GET", fmt.Sprintf("/cli/devtype?yearPeriod=%d", year), nil, &answer)
 	if err == nil && len(answer) > 0 {
-		err = json.Unmarshal(answer, &d)
+		if err = json.Unmarshal(answer, &d); err == nil {
+			err = json.Unmarshal(answer, &more)
+		}
 	}
 	if err != nil {
 		if saved { // offline or refused: what was saved still stands
@@ -121,7 +142,7 @@ func devTypeNow(dir, lang string, c *client, refresh bool) (cache devTypeCache, 
 		}
 		return cache, false, err
 	}
-	cache = devTypeCache{FetchedAt: time.Now(), Year: year, Account: c.creds.Email, Lang: lang, Detail: d, answer: answer}
+	cache = devTypeCache{FetchedAt: time.Now(), Year: year, Account: c.creds.Email, Lang: lang, Detail: d, More: more, Form: devTypeForm, answer: answer}
 	if d.Title != "" { // nothing to analyse yet is not kept
 		if err := saveJSON(p, cache); err != nil {
 			return cache, false, err
@@ -270,7 +291,7 @@ func showDevType(lang string, cache devTypeCache, saved bool) {
 	}
 	drawDevType(d.Title)
 	sayKV(lang, "statsType", d.Title, cache.Year, day(d.ComputedAt), cmp.Or(d.Description, "-"), cmp.Or(d.HashTags, "-"),
-		cmp.Or(d.Position, "-"), stat(d.Agility, d.AgilityAI), stat(d.Stability, d.StabilityAI),
+		cmp.Or(positionName(lang, d.Position), "-"), stat(d.Agility, d.AgilityAI), stat(d.Stability, d.StabilityAI),
 		stat(d.Contribution, d.ContribAI), stat(d.Adaptability, d.AdaptAI), stat(d.Consistency, d.ConsistAI),
 		cmp.Or(d.TitleAI, "-"))
 	if saved {

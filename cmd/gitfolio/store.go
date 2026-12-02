@@ -39,6 +39,19 @@ type Repo struct {
 	// AI is what AI coding tools may see of this repository through gitfolio mcp (config ai).
 	// Local only, never sent.
 	AI aiExposure `json:"ai,omitzero"`
+	// Portfolio is how the portfolio shows this repository (config portfolio). Local only, never sent.
+	Portfolio repoPortfolio `json:"portfolio,omitzero"`
+}
+
+// repoPortfolio is chosen by the user.
+type repoPortfolio struct {
+	Featured    bool   `json:"featured,omitempty"` // among the featured projects, once any is chosen (portfolioSettings.FeaturedSet)
+	Hidden      bool   `json:"hidden,omitempty"`   // left out, its commits too
+	Description string `json:"description,omitempty"`
+	// Works are the things done in it, in the user's words once WorksSet (none too); until then the
+	// portfolio picks them from the commit messages (autoWorks).
+	Works    []string `json:"works,omitempty"`
+	WorksSet bool     `json:"worksSet,omitempty"`
 }
 
 // aiExposure is chosen by the user, or by their AI tool on their behalf.
@@ -137,6 +150,19 @@ type Config struct {
 	LocalModeKnown bool `json:"localModeKnown,omitempty"`
 	// MaskVersion is the maskVersion the stored messages were masked with.
 	MaskVersion int `json:"maskVersion,omitempty"`
+	// Portfolio is what the portfolio says of the user (config portfolio). Local only, never sent.
+	Portfolio portfolioSettings `json:"portfolio,omitzero"`
+}
+
+type portfolioSettings struct {
+	Name     string `json:"name,omitempty"` // "": the account's name on aline.team
+	Headline string `json:"headline,omitempty"`
+	Intro    string `json:"intro,omitempty"`
+	ShareURL string `json:"shareUrl,omitempty"` // the user's shared profile on aline.team
+	HideAI   bool   `json:"hideAI,omitempty"`   // nothing about work with AI tools
+	// FeaturedSet tells the user chose the featured projects (Repo.Portfolio.Featured); until then the
+	// portfolio picks them (pickFeatured).
+	FeaturedSet bool `json:"featuredSet,omitempty"`
 }
 
 func loadRepos(dir string) (repos []Repo, err error) {

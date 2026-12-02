@@ -83,8 +83,9 @@ commands:
                         by agent (this computer's data only; --json: also kinds of commits and work)
   portfolio [file.md|file.pdf] [--from file.md] [--replace] [--json]
                         write your portfolio from your git history: developer type, tech stack and
-                        repositories, as Markdown to edit or a PDF printed with Chrome, Edge or
-                        Chromium (no file named: it asks which); --from prints your edited Markdown;
+                        repositories, as config portfolio sets it: Markdown to edit, or a PDF with
+                        charts, printed with Chrome, Edge or Chromium (no file named: it asks
+                        which); --from prints your edited Markdown as it reads;
                         --replace: over a file that is there (otherwise it asks, or refuses
                         without a terminal; one that fails leaves it as it was);
                         --json: the file written, or without a file the Markdown itself, and what is
@@ -120,6 +121,15 @@ commands:
                         name (default), anonymous or another name; commit messages and branch names
                         (off by default); or nothing. Paths and file names are never shown
                         (--json: every repository's settings, after a change too)
+  config portfolio [name <text>|--reset | headline <text> | intro <text> | share-url <url> |
+            show-ai on|off | feature|hide <repo> on|off | describe <repo> <text> |
+            works <repo> [<line>...|--auto]] [--json]
+                        what the portfolio says: your name (--reset: the one on aline.team), a
+                        headline and an introduction, the link of your shared aline.team profile,
+                        whether work with AI tools shows; per repository whether it is a featured
+                        project or left out, what it is and what you did in it (--auto: picked from
+                        its commit messages again). An empty text takes one away. Kept on this
+                        computer (--json: the settings as the portfolio reads them, after a change too)
   history [--all] [--json]
                         the git commands gitfolio ran, newest last (--all: every run kept)
   email [add <email>... | verify <email> [--code <code>] | rm <email> | primary <email>] [--json]
@@ -946,7 +956,7 @@ func printJSON(v any) error {
 func cmdConfig(dir string, args []string) error {
 	jsonMode(args)
 	args = withoutJSON(args)
-	if err := changeConfig(dir, args); err != nil || !jsonOut || len(args) == 0 || args[0] == "ai" { // config ai prints its own
+	if err := changeConfig(dir, args); err != nil || !jsonOut || len(args) == 0 || args[0] == "ai" || args[0] == "portfolio" { // these print their own
 		return err
 	}
 	cfg, err := loadConfig(dir)
@@ -1015,11 +1025,15 @@ func changeConfig(dir string, args []string) error {
 	if args[0] == "ai" {
 		return cmdConfigAI(dir, args[1:])
 	}
+	if args[0] == "portfolio" {
+		return cmdConfigPortfolio(dir, args[1:])
+	}
 	if len(args) < 3 || args[0] != "mask" || (args[1] != "add" && args[1] != "rm") {
-		const usage = "gitfolio config mask add|rm <word>... | config autosync on|off | config git-history on|off | config ai ..."
+		const usage = "gitfolio config mask add|rm <word>... | config autosync on|off | config git-history on|off | config ai ... | config portfolio ..."
+		words := []string{"mask", "autosync", "git-history", "ai", "portfolio"}
 		switch {
-		case !slices.Contains([]string{"mask", "autosync", "git-history", "ai"}, args[0]):
-			return wrongWord("config", args[0], []string{"mask", "autosync", "git-history", "ai"}, usage)
+		case !slices.Contains(words, args[0]):
+			return wrongWord("config", args[0], words, usage)
 		case len(args) > 1 && args[0] == "mask":
 			return wrongWord("config mask", args[1], []string{"add", "rm"}, usage)
 		case len(args) > 1:

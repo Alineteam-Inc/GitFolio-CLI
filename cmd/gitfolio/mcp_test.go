@@ -285,6 +285,11 @@ func TestAIExposure(t *testing.T) {
 	if s := text[5]; !strings.Contains(s, "### Payments backend") || !strings.Contains(s, "### Repository 1") || !strings.Contains(s, "commits: 3") {
 		t.Errorf("portfolio = %s", s)
 	}
+	// The portfolio tells what was done in side alone, whose subjects AI tools may read.
+	if strings.Count(text[5], "- Acme billing\n") != 1 || !strings.Contains(text[5], "### side\n\nGitHub me/side") {
+		t.Errorf("portfolio's work picked from messages = %s", text[5])
+	}
+	text[5] = strings.Replace(text[5], "- Acme billing\n", "", 1)
 	for id := 3; id <= 5; id++ {
 		for _, leak := range []string{"acme-payments", "acme/", "secret-proj", "corp/", "internal-tool", "team/", "/work", "/home",
 			"feature/", "billing", "invoice", "a1b2c3d4", "dev@example.com"} {

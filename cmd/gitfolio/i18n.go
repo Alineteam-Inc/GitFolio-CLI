@@ -1453,15 +1453,30 @@ var messages = map[string]map[string]string{
 		"ko": "아직 기술 스택이 없습니다. 등록한 저장소의 내 커밋에서 만들어집니다(`gitfolio add`).\n",
 		"ja": "まだ技術スタックがありません。登録したリポジトリの自分のコミットから作られます(`gitfolio add`)。\n",
 	},
-	"portfolioHead": {
-		"en": "# Development portfolio\n\nMade by GitFolio from my git history on %s. Repositories: %d, commits: %s, period: %s.\n",
-		"ko": "# 개발 포트폴리오\n\nGitFolio가 git 이력으로 만들었습니다(%s). 저장소 %d개, 커밋 %s개, %s.\n",
-		"ja": "# 開発ポートフォリオ\n\nGitFolio が git の履歴から作成しました(%s)。リポジトリ %d 件、コミット %s 件、%s。\n",
+	"portfolioTitle": {
+		"en": "Development portfolio",
+		"ko": "개발 포트폴리오",
+		"ja": "開発ポートフォリオ",
+	},
+	"portfolioMade": {
+		"en": "Made by GitFolio from my git history on %s. Repositories: %d, commits: %s, period: %s.\n",
+		"ko": "GitFolio가 git 이력으로 만들었습니다(%s). 저장소 %d개, 커밋 %s개, %s.\n",
+		"ja": "GitFolio が git の履歴から作成しました(%s)。リポジトリ %d 件、コミット %s 件、%s。\n",
+	},
+	"portfolioVerified": {
+		"en": "Verified profile on aline.team: %s",
+		"ko": "aline.team 검증 프로필: %s",
+		"ja": "aline.team 検証済みプロフィール: %s",
 	},
 	"portfolioType": {
 		"en": "## Developer type\n\n**%s** · main position %s · %d, by aline.team\n%s| Score (out of 100) | Own work | Work with AI |\n| --- | ---: | ---: |\n| Agility | %s | %s |\n| Stability | %s | %s |\n| Contribution | %s | %s |\n| Adaptability | %s | %s |\n| Consistency | %s | %s |\n\nType with AI: %s\n",
 		"ko": "## 개발자 유형\n\n**%s** · 주 포지션 %s · %d년, aline.team 산출\n%s| 능력치 (100점 만점) | 직접 작업 | AI와 함께한 작업 |\n| --- | ---: | ---: |\n| 리듬 | %s | %s |\n| 견고함 | %s | %s |\n| 기여 | %s | %s |\n| 적응 | %s | %s |\n| 꾸준 | %s | %s |\n\nAI 활용 유형: %s\n",
 		"ja": "## 開発者タイプ\n\n**%s** · 主なポジション %s · %d年、aline.team 算出\n%s| 能力値(100点満点) | 自分の作業 | AI と一緒の作業 |\n| --- | ---: | ---: |\n| アジリティ | %s | %s |\n| 安定性 | %s | %s |\n| 貢献 | %s | %s |\n| 適応力 | %s | %s |\n| 継続性 | %s | %s |\n\nAI 活用タイプ: %s\n",
+	},
+	"portfolioTypeNoAI": {
+		"en": "## Developer type\n\n**%s** · main position %s · %d, by aline.team\n%s| Score (out of 100) | |\n| --- | ---: |\n| Agility | %s |\n| Stability | %s |\n| Contribution | %s |\n| Adaptability | %s |\n| Consistency | %s |\n",
+		"ko": "## 개발자 유형\n\n**%s** · 주 포지션 %s · %d년, aline.team 산출\n%s| 능력치 (100점 만점) | |\n| --- | ---: |\n| 리듬 | %s |\n| 견고함 | %s |\n| 기여 | %s |\n| 적응 | %s |\n| 꾸준 | %s |\n",
+		"ja": "## 開発者タイプ\n\n**%s** · 主なポジション %s · %d年、aline.team 算出\n%s| 能力値(100点満点) | |\n| --- | ---: |\n| アジリティ | %s |\n| 安定性 | %s |\n| 貢献 | %s |\n| 適応力 | %s |\n| 継続性 | %s |\n",
 	},
 	"portfolioStack": {
 		"en": "## Tech stack\n\nFrom the first to the last commit of the repositories using each, as aline.team works it out.\n\n| Kind | Name | Period | Months | Repositories |\n| --- | --- | --- | ---: | ---: |\n",
@@ -1483,15 +1498,240 @@ var messages = map[string]map[string]string{
 		"ko": "라이브러리",
 		"ja": "ライブラリ",
 	},
-	"portfolioRepos": {
-		"en": "## Repositories\n",
-		"ko": "## 저장소\n",
-		"ja": "## リポジトリ\n",
-	},
 	"portfolioRepo": {
 		"en": "### %s\n\n%s\n\n- Commits: %s (with AI: %s)\n- Lines: +%s / -%s, new files: %s\n- Languages by changed lines: %s\n",
 		"ko": "### %s\n\n%s\n\n- 커밋 %s개, 그중 AI와 함께 %s\n- 바꾼 줄 +%s / -%s, 새로 만든 파일 %s개\n- 언어(바꾼 줄 기준): %s\n",
 		"ja": "### %s\n\n%s\n\n- コミット %s 件、うち AI と一緒に %s\n- 変更行 +%s / -%s、新規ファイル %s 件\n- 言語(変更行の割合): %s\n",
+	},
+	"portfolioFeatured": {
+		"en": "## Featured projects\n",
+		"ko": "## 주요 프로젝트\n",
+		"ja": "## 主なプロジェクト\n",
+	},
+	"portfolioRepos": {
+		"en": "## Repositories\n\n| Repository | Period | Main language | Commits |\n| --- | --- | --- | ---: |\n",
+		"ko": "## 저장소\n\n| 저장소 | 기간 | 주 언어 | 커밋 |\n| --- | --- | --- | ---: |\n",
+		"ja": "## リポジトリ\n\n| リポジトリ | 期間 | 主な言語 | コミット |\n| --- | --- | --- | ---: |\n",
+	},
+	"portfolioOthers": {
+		"en": "## Other repositories\n\n| Repository | Period | Main language | Commits |\n| --- | --- | --- | ---: |\n",
+		"ko": "## 그 밖의 저장소\n\n| 저장소 | 기간 | 주 언어 | 커밋 |\n| --- | --- | --- | ---: |\n",
+		"ja": "## その他のリポジトリ\n\n| リポジトリ | 期間 | 主な言語 | コミット |\n| --- | --- | --- | ---: |\n",
+	},
+	"portfolioRepoNoAI": {
+		"en": "### %s\n\n%s\n\n- Commits: %s\n- Lines: +%s / -%s, new files: %s\n- Languages by changed lines: %s\n",
+		"ko": "### %s\n\n%s\n\n- 커밋 %s개\n- 바꾼 줄 +%s / -%s, 새로 만든 파일 %s개\n- 언어(바꾼 줄 기준): %s\n",
+		"ja": "### %s\n\n%s\n\n- コミット %s 件\n- 変更行 +%s / -%s、新規ファイル %s 件\n- 言語(変更行の割合): %s\n",
+	},
+	"portfolioWorks": {
+		"en": "Main work:\n",
+		"ko": "주요 작업:\n",
+		"ja": "主な作業:\n",
+	},
+	"portfolioSettings": {
+		"en": "Name: %s\nHeadline: %s\nIntroduction: %s\nShared profile: %s\nWork with AI shown: %s\nFeatured projects: %s\nLeft out: %s\n",
+		"ko": "이름: %s\n직무: %s\n소개: %s\n공유 프로필: %s\nAI 작업 표시: %s\n주요 프로젝트: %s\n숨김: %s\n",
+		"ja": "名前: %s\n職種: %s\n紹介: %s\n共有プロフィール: %s\nAI 作業の表示: %s\n主なプロジェクト: %s\n非表示: %s\n",
+	},
+	"portfolioSet": {
+		"en": "Portfolio settings saved.\n",
+		"ko": "포트폴리오 설정을 저장했습니다.\n",
+		"ja": "ポートフォリオの設定を保存しました。\n",
+	},
+	"portfolioTooLong": {
+		"en": "That text is %d characters long; up to %d fit.\n",
+		"ko": "글이 %d자입니다. %d자까지 넣을 수 있습니다.\n",
+		"ja": "テキストが %d 文字です。%d 文字まで入ります。\n",
+	},
+	"portfolioTooManyWorks": {
+		"en": "That is %d lines of work; up to %d fit.\n",
+		"ko": "주요 작업이 %d줄입니다. %d줄까지 넣을 수 있습니다.\n",
+		"ja": "主な作業が %d 行です。%d 行まで入ります。\n",
+	},
+	"shareUrlNotAlineTeam": {
+		"en": "The shared profile must be an https://aline.team address.\n",
+		"ko": "공유 프로필은 https://aline.team 주소여야 합니다.\n",
+		"ja": "共有プロフィールは https://aline.team のアドレスにしてください。\n",
+	},
+	"pfTypeOf": {
+		"en": "%s type",
+		"ko": "%s 유형",
+		"ja": "%s タイプ",
+	},
+	"pfActiveFor": {
+		"en": "%s of git activity",
+		"ko": "git 활동 %s",
+		"ja": "git 活動 %s",
+	},
+	"pfYears": {
+		"en": "%d yr",
+		"ko": "%d년",
+		"ja": "%d年",
+	},
+	"pfMonths": {
+		"en": "%d mo",
+		"ko": "%d개월",
+		"ja": "%dか月",
+	},
+	"pfVerified": {
+		"en": "✓ Verified profile on aline.team",
+		"ko": "✓ aline.team 검증 프로필",
+		"ja": "✓ aline.team 検証済みプロフィール",
+	},
+	"pfCommitsRepos": {
+		"en": "commits · %d repositories",
+		"ko": "커밋 · 저장소 %d개",
+		"ja": "コミット · リポジトリ %d 件",
+	},
+	"pfPerMonth": {
+		"en": "%d / month",
+		"ko": "월 %d회",
+		"ja": "月 %d 回",
+	},
+	"pfPerMonthNote": {
+		"en": "average commits, months with activity",
+		"ko": "평균 커밋, 활동한 달 기준",
+		"ja": "平均コミット、活動した月",
+	},
+	"pfMainLanguages": {
+		"en": "main languages",
+		"ko": "주력 언어",
+		"ja": "主な言語",
+	},
+	"pfWithAI": {
+		"en": "commits made with AI tools",
+		"ko": "AI 도구와 함께한 커밋",
+		"ja": "AI ツールと一緒のコミット",
+	},
+	"pfActivity": {
+		"en": "Activity",
+		"ko": "활동",
+		"ja": "活動",
+	},
+	"pfMonthly": {
+		"en": "commits per month · %s",
+		"ko": "월별 커밋 · %s",
+		"ja": "月別コミット · %s",
+	},
+	"pfType": {
+		"en": "Developer type",
+		"ko": "개발자 유형",
+		"ja": "開発者タイプ",
+	},
+	"pfByAline": {
+		"en": "by aline.team",
+		"ko": "aline.team 산출",
+		"ja": "aline.team 算出",
+	},
+	"pfPosition": {
+		"en": "main position %s",
+		"ko": "주 포지션 %s",
+		"ja": "主なポジション %s",
+	},
+	"pfTypeAI": {
+		"en": "Looking at the work with AI tools alone, the type is %s.",
+		"ko": "AI 도구와 함께한 작업만 따로 보면 %s 유형입니다.",
+		"ja": "AI ツールと一緒の作業だけで見ると %s タイプです。",
+	},
+	"pfScores": {
+		"en": "Agility|Stability|Contribution|Adaptability|Consistency",
+		"ko": "리듬|견고함|기여|적응|꾸준",
+		"ja": "アジリティ|安定性|貢献|適応力|継続性",
+	},
+	"pfLegend": {
+		"en": "Out of 100 · sentences by aline.team",
+		"ko": "100점 만점 · 문장은 aline.team의 설명",
+		"ja": "100点満点 · 文は aline.team の説明",
+	},
+	"pfLegendAI": {
+		"en": "Out of 100 · AI: from the work with AI tools alone · sentences by aline.team",
+		"ko": "100점 만점 · AI: AI 도구와 함께한 작업만으로 계산 · 문장은 aline.team의 설명",
+		"ja": "100点満点 · AI: AI ツールと一緒の作業だけで算出 · 文は aline.team の説明",
+	},
+	"pfStack": {
+		"en": "Tech stack",
+		"ko": "기술 스택",
+		"ja": "技術スタック",
+	},
+	"pfStackNote": {
+		"en": "from the first to the last commit of the repositories using each",
+		"ko": "각 기술을 쓴 저장소의 첫 커밋 ~ 마지막 커밋",
+		"ja": "各技術を使ったリポジトリの最初〜最後のコミット",
+	},
+	"pfAlso": {
+		"en": "Also: %s",
+		"ko": "그 밖에: %s",
+		"ja": "ほかに: %s",
+	},
+	"pfFeatured": {
+		"en": "Featured projects",
+		"ko": "주요 프로젝트",
+		"ja": "主なプロジェクト",
+	},
+	"pfOthers": {
+		"en": "Other repositories",
+		"ko": "그 밖의 저장소",
+		"ja": "その他のリポジトリ",
+	},
+	"pfRepos": {
+		"en": "Repositories",
+		"ko": "저장소",
+		"ja": "リポジトリ",
+	},
+	"pfOngoing": {
+		"en": "ongoing",
+		"ko": "진행 중",
+		"ja": "進行中",
+	},
+	"pfColumns": {
+		"en": "Repository|Period|Main language|Commits",
+		"ko": "저장소|기간|주 언어|커밋",
+		"ja": "リポジトリ|期間|主な言語|コミット",
+	},
+	"pfCommits": {
+		"en": "Commits %s",
+		"ko": "커밋 %s",
+		"ja": "コミット %s",
+	},
+	"pfAIShare": {
+		"en": "With AI %s",
+		"ko": "AI 활용 %s",
+		"ja": "AI 活用 %s",
+	},
+	"pfAITools": {
+		"en": "Work with AI tools",
+		"ko": "AI 도구 활용",
+		"ja": "AI ツールの活用",
+	},
+	"pfAISummary": {
+		"en": "Of %s commits, <b>%s (%d%%)</b> were made with AI coding tools, as their commit messages show.",
+		"ko": "커밋 %s개 중 <b>%s개(%d%%)</b>가 AI 코딩 도구와 함께한 작업입니다. 커밋 메시지의 표시로 판단합니다.",
+		"ja": "コミット %s 件のうち <b>%s 件(%d%%)</b> が AI コーディングツールと一緒の作業です。コミットメッセージの表示で判断します。",
+	},
+	"pfAINote": {
+		"en": "The type and scores of the work with AI come from those commits alone.",
+		"ko": "AI와 함께한 작업의 유형과 능력치는 그 커밋만으로 따로 계산합니다.",
+		"ja": "AI と一緒の作業のタイプと能力値は、そのコミットだけで別に算出します。",
+	},
+	"pfToolColumns": {
+		"en": "Tool|Commits",
+		"ko": "도구|커밋",
+		"ja": "ツール|コミット",
+	},
+	"pfAbout": {
+		"en": "<b>About this document</b> · GitFolio made it on %s from this computer's git history (commit metadata). It never reads or sends source code.",
+		"ko": "<b>이 문서에 대해</b> · GitFolio가 이 컴퓨터의 git 이력(커밋 메타데이터)으로 %s에 만들었습니다. 소스 코드는 읽거나 보내지 않습니다.",
+		"ja": "<b>この文書について</b> · GitFolio がこのコンピューターの git の履歴(コミットのメタデータ)から %s に作成しました。ソースコードは読まず、送りません。",
+	},
+	"pfAboutType": {
+		"en": "The developer type and its scores are aline.team's, from the same history; it takes commits only under emails verified as the author's own.",
+		"ko": "개발자 유형과 능력치는 aline.team이 같은 이력으로 산출했고, aline.team은 본인 인증을 거친 이메일의 커밋만 받습니다.",
+		"ja": "開発者タイプと能力値は aline.team が同じ履歴から算出したもので、aline.team は本人確認済みのメールアドレスのコミットだけを受け取ります。",
+	},
+	"pfAboutLink": {
+		"en": "Verified profile: %s",
+		"ko": "검증 프로필: %s",
+		"ja": "検証済みプロフィール: %s",
 	},
 	"portfolioAsk": {
 		"en": "Which format?\n1) md: Markdown to edit into your own portfolio\n2) pdf: ready to send [md] > ",
