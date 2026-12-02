@@ -434,8 +434,12 @@ func TestConfigPortfolio(t *testing.T) {
 	day := func(ago int) string { return time.Now().AddDate(0, 0, -ago).UTC().Format(time.RFC3339) }
 	must(saveCredentials(dir, Credentials{Token: testToken, Email: "dev@example.com"}))
 	must(saveJSON(filepath.Join(dir, devTypeFile), devTypeCache{Account: "dev@example.com", More: devTypeMore{Username: "Dev Kim"}}))
-	must(saveRepos(dir, []Repo{{ID: "a", Name: "a", Path: "/r/a"}, {ID: "b", Name: "b", Path: "/r/b"}, {ID: "c", Name: "c", Path: "/r/c"},
-		{ID: "d", Name: "d", Path: "/r/d"}, {ID: "e", Name: "e", Path: "/r/e"}}))
+	root, _ := filepath.Abs("/r") // a path as each system writes one: a repository is named by its path too
+	var repos []Repo
+	for _, id := range []string{"a", "b", "c", "d", "e"} {
+		repos = append(repos, Repo{ID: id, Name: id, Path: filepath.Join(root, id)})
+	}
+	must(saveRepos(dir, repos))
 	var commits []Commit
 	for id, n := range map[string]int{"a": 5, "b": 4, "c": 3, "d": 2} { // e has none; d the fewest
 		for i := range n {
@@ -468,10 +472,13 @@ func TestConfigPortfolio(t *testing.T) {
 
 	v, err := run()
 	must(err)
+	if none := portfolioSettingsOf(t.TempDir(), Config{}, nil, nil); none.Name != "" || none.NameFromAlineTeam {
+		t.Errorf("no developer type kept, yet a name of aline.team's: %+v", none)
+	}
 	if v.Name != "Dev Kim" || !v.NameFromAlineTeam || !v.ShowAI || !v.FeaturedAuto || featured(v) != "abc" || v.Limits["intro"] != 300 || len(v.Repositories) != 5 {
 		t.Errorf("before any setting: %+v", v)
 	}
-	if r := v.Repositories[0]; r.Path != "/r/a" || r.Commits != 5 || r.LastCommit == "" || !r.WorksAuto || !slices.Equal(r.Works, []string{"Thing 2", "Thing 3", "Thing 4"}) {
+	if r := v.Repositories[0]; r.Path != filepath.Join(root, "a") || r.Commits != 5 || r.LastCommit == "" || !r.WorksAuto || !slices.Equal(r.Works, []string{"Thing 2", "Thing 3", "Thing 4"}) {
 		t.Errorf("a: %+v", r) // the largest three that add something, the latest first
 	}
 	if r := v.Repositories[3]; r.Works == nil || len(r.Works) != 0 || !r.WorksAuto {
@@ -479,7 +486,7 @@ func TestConfigPortfolio(t *testing.T) {
 	}
 
 	// The first one chosen keeps the three picked until then: the page changes by that one alone.
-	if v, err = run("feature", "/r/d", "on"); err != nil || featured(v) != "abcd" || v.FeaturedAuto {
+	if v, err = run("feature", filepath.Join(root, "d"), "on"); err != nil || featured(v) != "abcd" || v.FeaturedAuto {
 		t.Errorf("feature d on: %+v, %v", v, err)
 	}
 	if v, err = run("feature", "a", "off"); err != nil || featured(v) != "bcd" {
@@ -545,7 +552,7 @@ func TestConfigPortfolio(t *testing.T) {
 	}
 	// What was refused changed nothing, and what was set is what the portfolio reads.
 	cfg, _ := loadConfig(dir)
-	repos, _ := loadRepos(dir)
+	repos, _ = loadRepos(dir)
 	if s := cfg.Portfolio; s.Headline != "Backend developer" || !s.HideAI || !s.FeaturedSet || repos[2].Portfolio.Works != nil || !repos[1].Portfolio.Hidden {
 		t.Errorf("saved: %+v, %+v", s, repos)
 	}

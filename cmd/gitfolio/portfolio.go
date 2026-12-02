@@ -722,7 +722,7 @@ func portfolioSettingsOf(dir string, cfg Config, repos []Repo, commits []Commit)
 	if v.Name == "" { // the name kept with the developer type, when it is this account's
 		var d devTypeCache
 		creds, _ := loadCredentials(dir)
-		if loadJSON(filepath.Join(dir, devTypeFile), &d) == nil && d.Account == creds.Email {
+		if loadJSON(filepath.Join(dir, devTypeFile), &d) == nil && d.Account == creds.Email && d.More.Username != "" {
 			v.Name, v.NameFromAlineTeam = d.More.Username, true
 		}
 	}
