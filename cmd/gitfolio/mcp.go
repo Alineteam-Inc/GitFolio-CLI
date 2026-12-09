@@ -448,7 +448,7 @@ func mcpStatus(dir string, _ map[string]any) (any, error) {
 	}
 	hooks := make([]string, len(repos))
 	sideBySide(len(repos), func(i int) { hooks[i] = hookStatus(repos[i].Path) })
-	var list []repo
+	list := []repo{} // none: [], as the other tools say it
 	for i, r := range repos {
 		v, ok := seen[r.ID]
 		if !ok {
