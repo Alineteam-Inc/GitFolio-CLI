@@ -1,7 +1,7 @@
 ---
 name: tech-career
 description: Write the user's tech stack career - how long and where they used each language, framework and library - from GitFolio, for a resume or profile. Use when the user asks for their tech stack, skills section or technology experience.
-allowed-tools: mcp__plugin_gitfolio_gitfolio__status, mcp__plugin_gitfolio_gitfolio__stack, mcp__plugin_gitfolio_gitfolio__timeline, mcp__plugin_gitfolio_gitfolio__work, mcp__plugin_gitfolio_gitfolio__devtype
+allowed-tools: mcp__plugin_gitfolio_gitfolio__status, mcp__plugin_gitfolio_gitfolio__stack, mcp__plugin_gitfolio_gitfolio__tech, mcp__plugin_gitfolio_gitfolio__timeline, mcp__plugin_gitfolio_gitfolio__work, mcp__plugin_gitfolio_gitfolio__devtype
 ---
 
 # Tech stack career
@@ -12,6 +12,8 @@ allowed-tools: mcp__plugin_gitfolio_gitfolio__status, mcp__plugin_gitfolio_gitfo
 2. **Facts.**
    - `stack`: each language, framework and library with its first and last month, months and number of
      repositories, worked out on this computer as aline.team does.
+   - `tech` with a tech's name: where that tech comes from — per repository, its span, active months
+     and the commits that touch it — for the techs the user wants to stress.
    - `timeline`: month by month, which languages the user's changes were in — to show when a technology
      was current and how it changed.
    - `work`: per repository, the kinds of work (source, test, build, ci_deploy, database, docs) — to show
