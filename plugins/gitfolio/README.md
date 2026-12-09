@@ -27,7 +27,7 @@ your commits), `sync-doctor` (why something is missing on aline.team).
 
 ## Needs
 
-The GitFolio CLI 0.7.0 or later on your `PATH`. The plugin does not install it: see
+The GitFolio CLI 0.8.0 or later on your `PATH`. The plugin does not install it: see
 [Install](https://github.com/Alineteam-Inc/GitFolio-CLI#install). The `setup` skill logs you in with your
 email if you are not yet.
 
