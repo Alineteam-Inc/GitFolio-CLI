@@ -112,6 +112,10 @@ func TestMCP(t *testing.T) {
 		if (tool.Name == "devtype" || tool.Name == "portfolio") && tool.Annotations["readOnlyHint"] != false {
 			t.Errorf("%s is marked read-only", tool.Name)
 		}
+		// stack and tech are worked out on this computer, as status is.
+		if (tool.Name == "stack" || tool.Name == "tech") && tool.Annotations["openWorldHint"] != false {
+			t.Errorf("%s is marked as reaching outside this computer", tool.Name)
+		}
 	}
 	if s := text("3"); !strings.Contains(s, `"name":"app"`) || !strings.Contains(s, `"repository":"me/app"`) ||
 		!strings.Contains(s, `"commits":1`) || !strings.Contains(s, `"hooks":"manual"`) || !strings.Contains(s, `"gitVersion":"`) ||

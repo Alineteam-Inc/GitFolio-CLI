@@ -14,8 +14,9 @@ import (
 )
 
 // cmdMCP serves GitFolio to AI coding tools (Claude Code, Codex and others) as an MCP server: JSON-RPC
-// 2.0 messages, one per line, on stdin and stdout. Its tools only read: what is collected on this
-// computer, the tech stack worked out here, and the developer type from aline.team. Anything said for
+// 2.0 messages, one per line, on stdin and stdout. Its tools read what is collected on this computer,
+// the tech stack worked out here and the developer type from aline.team, and set GitFolio up as the
+// user asks: login, work emails, repositories, the sync mode and what AI tools see. Anything said for
 // people goes to stderr, never into the protocol.
 func cmdMCP(dir string, args []string) error {
 	if len(args) > 0 {
@@ -301,7 +302,7 @@ func init() {
 	mcpTools = append(mcpSetupTools, mcpTools...)
 	for i := range mcpTools {
 		if mcpTools[i].Annotations == nil {
-			local := slices.Contains([]string{"status", "work", "timeline", "commits", "ai_settings", "policy"}, mcpTools[i].Name) // this computer only
+			local := slices.Contains([]string{"status", "stack", "tech", "work", "timeline", "commits", "ai_settings", "policy"}, mcpTools[i].Name) // this computer only
 			mcpTools[i].Annotations = map[string]any{"readOnlyHint": true, "openWorldHint": !local}
 		}
 		if mcpTools[i].InputSchema == nil {
