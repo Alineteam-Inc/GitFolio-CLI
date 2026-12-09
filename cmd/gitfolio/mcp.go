@@ -46,7 +46,7 @@ var mcpTools = []mcpTool{
 		Description: "The repositories GitFolio collects on this computer and what it holds for each: the user's commits, " +
 			"how many of them aline.team has, lines changed, files created, the share made with AI, languages by changed " +
 			"lines, first and last commit, whether its git hooks are on (pushes are collected only then). Also whether " +
-			"GitFolio is logged in (if not, start it with policy and login_start), the sync mode, the last sync, this " +
+			"GitFolio is logged in (if not, start it with login_start or login_github), the sync mode, the last sync, this " +
 			"GitFolio's version and a newer release if one is known, and the git version. Reads this computer only.",
 		run: mcpStatus,
 	},
@@ -179,25 +179,16 @@ func periodProps(more map[string]any) map[string]any {
 
 var mcpSetupTools = []mcpTool{
 	{
-		Name:  "policy",
-		Title: "Data policy",
-		Description: "GitFolio's data policy, what starting it does on this computer and on aline.team (setupActions: account, " +
-			"git hooks, local data, sending, scheduler), and the terms of service and privacy policy. Before logging the user in, " +
-			"show them these and get their agreement: an email without an account is signed up, which means agreeing to them.",
-		run: mcpPolicy,
-	},
-	{
 		Name:  "login_start",
 		Title: "Log in: send a code",
 		Description: "Start GitFolio for the user: sends a one-time code to their email; an email without an aline.team " +
-			"account is signed up. The email is the user's own and required: ask them for it, never guess it. Call only " +
-			"after showing the policy and getting the user's agreement (agreed: true). Then the user gives you the code " +
-			"(login_verify) or enters it in the GitFolio app or a terminal (enterCode in the result). Already logged " +
-			"in: nothing is sent.",
+			"account is signed up. The email is the user's own and required: ask them for it, never guess it. " + agreeFirst +
+			" Then the user gives you the code (login_verify) or enters it in the GitFolio app or a terminal (enterCode " +
+			"in the result). Already logged in: nothing is sent.",
 		InputSchema: object(map[string]any{
 			"email":  prop("string", "The user's email, as they gave it."),
 			"agreed": prop("boolean", "The user agreed to the data policy, terms and privacy policy."),
-		}, "email", "agreed"),
+		}, "email"),
 		Annotations: mcpWrites,
 		run:         mcpLoginStart,
 	},
@@ -221,13 +212,13 @@ var mcpSetupTools = []mcpTool{
 		Title: "Log in with GitHub",
 		Description: "Start GitFolio for the user with their GitHub account instead of an email code: GitHub gives a code " +
 			"the user enters at verificationUri and approves there; their GitHub account's primary verified email is the " +
-			"aline.team account. Call only after showing the policy and getting the user's agreement (agreed: true). Then, " +
-			"once the user says they approved, call github_check. Already logged in: nothing happens.",
+			"aline.team account. " + agreeFirst + " Then, once the user says they approved, call github_check. Already " +
+			"logged in: nothing happens.",
 		InputSchema: object(map[string]any{
 			"agreed":        prop("boolean", "The user agreed to the data policy, terms and privacy policy."),
 			"signup":        prop("boolean", "Sign up an account if there is none: only after github_check said there is none and the user agreed to signupNotice."),
 			"notifications": prop("boolean", "With signup: the user wants aline.team service emails. Only if they said yes."),
-		}, "agreed"),
+		}),
 		Annotations: mcpWrites,
 		run:         mcpLoginGithub,
 	},
@@ -295,6 +286,11 @@ var mcpSetupTools = []mcpTool{
 	},
 }
 
+// agreeFirst is how login_start and login_github get the user's agreement before anything is sent.
+const agreeFirst = "Call it first without agreed: it sends nothing and gives GitFolio's data policy, what starting it does " +
+	"on this computer and on aline.team (setupActions: account, git hooks, local data, sending, scheduler), and the " +
+	"terms of service and privacy policy. Show the user these and call again with agreed: true once they agree."
+
 // mcpWrites marks a tool that changes something here or on aline.team, nothing it cannot undo.
 var mcpWrites = map[string]any{"readOnlyHint": false, "destructiveHint": false, "idempotentHint": false, "openWorldHint": true}
 
@@ -302,7 +298,7 @@ func init() {
 	mcpTools = append(mcpSetupTools, mcpTools...)
 	for i := range mcpTools {
 		if mcpTools[i].Annotations == nil {
-			local := slices.Contains([]string{"status", "stack", "tech", "work", "timeline", "commits", "ai_settings", "policy"}, mcpTools[i].Name) // this computer only
+			local := slices.Contains([]string{"status", "stack", "tech", "work", "timeline", "commits", "ai_settings"}, mcpTools[i].Name) // this computer only
 			mcpTools[i].Annotations = map[string]any{"readOnlyHint": true, "openWorldHint": !local}
 		}
 		if mcpTools[i].InputSchema == nil {
@@ -374,6 +370,10 @@ func serveMCP(dir string, r io.Reader, w io.Writer) error {
 				break
 			}
 			i := slices.IndexFunc(mcpTools, func(t mcpTool) bool { return t.Name == p.Name })
+			if i < 0 && p.Name == "policy" { // ponytail: the setup skill before 1.1 asks for it first; drop once those plugins are gone
+				err = reply(req.ID, mcpResult(policyFirst(dir), nil), 0, "")
+				break
+			}
 			if i < 0 {
 				err = reply(req.ID, nil, -32602, "unknown tool: "+p.Name)
 				break
@@ -741,32 +741,30 @@ func mcpSetExposure(dir string, args map[string]any) (any, error) {
 	return mcpAISettings(dir, nil)
 }
 
-// setupActions lists what starting GitFolio does, for the policy tool and init --policy --json.
+// setupActions lists what starting GitFolio does, for a login not yet agreed to and init --policy --json.
 func setupActions(lang, dir string) string {
 	return strings.TrimSpace(fmt.Sprintf(tr(lang, "setupActions"), tildePath(dir)))
 }
 
-func mcpPolicy(dir string, _ map[string]any) (any, error) {
+// policyFirst is what login_start and login_github give until the user agrees: GitFolio's data policy,
+// what starting it does and aline.team's terms. Nothing is sent before.
+func policyFirst(dir string) map[string]any {
 	lang := detectLang(os.Getenv)
 	return map[string]any{
-		"dataPolicy":     strings.TrimSpace(tr(lang, "policy")),
-		"setupActions":   setupActions(lang, dir),
-		"termsOfService": "https://aline.team/terms",
-		"privacyPolicy":  "https://aline.team/privacy",
-		"signingUp":      "An email without an aline.team account is signed up, which means agreeing to the terms of service and the privacy policy.",
-		"aiTools":        "What GitFolio's tools return becomes part of this conversation; gitfolio config ai (set_ai_exposure) sets what they show.",
-	}, nil
+		"agreementNeeded": true,
+		"dataPolicy":      strings.TrimSpace(tr(lang, "policy")),
+		"setupActions":    setupActions(lang, dir),
+		"termsOfService":  "https://aline.team/terms",
+		"privacyPolicy":   "https://aline.team/privacy",
+		"signingUp":       "An email without an aline.team account is signed up, which means agreeing to the terms of service and the privacy policy.",
+		"aiTools":         "What GitFolio's tools return becomes part of this conversation; gitfolio config ai (set_ai_exposure) sets what they show.",
+		"next":            "Nothing was sent. Show the user all of this in their language and call again with agreed: true once they agree.",
+	}
 }
 
 func mcpLoginStart(dir string, args map[string]any) (any, error) {
 	email, _ := args["email"].(string)
 	email = strings.ToLower(strings.TrimSpace(email))
-	if agreed, _ := args["agreed"].(bool); !agreed {
-		return nil, errors.New("show the user GitFolio's data policy and aline.team's terms (the policy tool), and call again with agreed: true once they agree")
-	}
-	if !validEmail(email) {
-		return nil, errors.New("not an email address: " + email)
-	}
 	c, err := newClient(dir)
 	if err != nil {
 		return nil, err
@@ -776,6 +774,12 @@ func mcpLoginStart(dir string, args map[string]any) (any, error) {
 			return map[string]any{"loggedIn": true, "next": "Already logged in with this email."}, nil
 		}
 		return nil, errors.New("this computer is logged in with another email; the user can run gitfolio logout in a terminal first")
+	}
+	if agreed, _ := args["agreed"].(bool); !agreed {
+		return policyFirst(dir), nil
+	}
+	if !validEmail(email) {
+		return nil, errors.New("not an email address: " + email)
 	}
 	s, err := c.startSignIn(email)
 	if err != nil {
@@ -855,11 +859,6 @@ func githubStarted(s githubStart) map[string]any {
 }
 
 func mcpLoginGithub(dir string, args map[string]any) (any, error) {
-	if agreed, _ := args["agreed"].(bool); !agreed {
-		return nil, errors.New("show the user GitFolio's data policy and aline.team's terms (the policy tool), and call again with agreed: true once they agree")
-	}
-	signup, _ := args["signup"].(bool)
-	notify, _ := args["notifications"].(bool)
 	c, err := newClient(dir)
 	if err != nil {
 		return nil, err
@@ -867,6 +866,11 @@ func mcpLoginGithub(dir string, args map[string]any) (any, error) {
 	if c.loggedIn() {
 		return map[string]any{"loggedIn": true, "email": c.creds.Email}, nil
 	}
+	if agreed, _ := args["agreed"].(bool); !agreed {
+		return policyFirst(dir), nil
+	}
+	signup, _ := args["signup"].(bool)
+	notify, _ := args["notifications"].(bool)
 	s, err := c.githubBegin("/cli/login/github", githubLoginBody(signup, notify), false)
 	if err != nil {
 		return nil, err

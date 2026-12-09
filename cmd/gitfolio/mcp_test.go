@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"net/http"
 	"net/http/httptest"
 	"os"
 	"os/exec"
@@ -12,6 +13,7 @@ import (
 	"runtime"
 	"slices"
 	"strings"
+	"sync/atomic"
 	"testing"
 )
 
@@ -51,6 +53,7 @@ func TestMCP(t *testing.T) {
 		`[{"jsonrpc":"2.0","id":10,"method":"ping"}]`,
 		`{"jsonrpc":"2.0","id":11,"method":123}`,
 		`{"jsonrpc":"2.0","id":12,"method":"ping"}`,
+		`{"jsonrpc":"2.0","id":13,"method":"tools/call","params":{"name":"policy"}}`,
 		`{not json`,
 	}, "\n")
 	var buf bytes.Buffer
@@ -75,7 +78,7 @@ func TestMCP(t *testing.T) {
 		got[string(r.ID)] = r
 		order = append(order, string(r.ID))
 	}
-	if want := "1 2 3 4 5 6 7 \"x\" 8 9 null null 12 null"; strings.Join(order, " ") != want {
+	if want := "1 2 3 4 5 6 7 \"x\" 8 9 null null 12 13 null"; strings.Join(order, " ") != want {
 		t.Fatalf("answered %v, want %s (none for the notification)", order, want)
 	}
 	text := func(id string) string {
@@ -104,7 +107,7 @@ func TestMCP(t *testing.T) {
 	if v := got["9"].Result.ProtocolVersion; v != mcpVersions[0] {
 		t.Errorf("unknown protocol version answered with %q, want the newest", v)
 	}
-	if tools := got["2"].Result.Tools; len(tools) != len(mcpTools) || len(tools) < 6 || tools[0].Annotations["readOnlyHint"] != true || tools[1].InputSchema["type"] != "object" {
+	if tools := got["2"].Result.Tools; len(tools) != len(mcpTools) || len(tools) < 6 || tools[0].Annotations["readOnlyHint"] != false || tools[1].InputSchema["type"] != "object" {
 		t.Errorf("tools/list = %+v", tools)
 	}
 	// A client may run a read-only tool without asking: devtype and portfolio send the statistics in local mode.
@@ -116,6 +119,10 @@ func TestMCP(t *testing.T) {
 		if (tool.Name == "stack" || tool.Name == "tech") && tool.Annotations["openWorldHint"] != false {
 			t.Errorf("%s is marked as reaching outside this computer", tool.Name)
 		}
+	}
+	// An older setup skill asks for the policy tool first: it still gets the policy, though the tool is not listed.
+	if s := text("13"); schema("policy") != nil || !strings.Contains(s, `"agreementNeeded":true`) {
+		t.Errorf("policy = %s", s)
 	}
 	if s := text("3"); !strings.Contains(s, `"name":"app"`) || !strings.Contains(s, `"repository":"me/app"`) ||
 		!strings.Contains(s, `"commits":1`) || !strings.Contains(s, `"hooks":"manual"`) || !strings.Contains(s, `"gitVersion":"`) ||
@@ -304,13 +311,15 @@ func TestAIExposure(t *testing.T) {
 	}
 }
 
-// An AI tool starts GitFolio for the user: policy agreed first, the user's own email and code, a
+// An AI tool starts GitFolio for the user: the policy agreed first, the user's own email and code, a
 // repository, the sync mode, and a work email.
 func TestMCPSetup(t *testing.T) {
 	t.Setenv("GIT_CONFIG_GLOBAL", os.DevNull)
 	t.Setenv("GIT_CONFIG_NOSYSTEM", "1")
 	f := &fakeAline{}
-	ts := httptest.NewServer(f.handler())
+	var hits atomic.Int32 // requests aline.team got
+	h := f.handler()
+	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { hits.Add(1); h.ServeHTTP(w, r) }))
 	defer ts.Close()
 	t.Setenv("GITFOLIO_API_URL", ts.URL)
 	t.Setenv("GITFOLIO_LANG", "en")
@@ -338,12 +347,11 @@ func TestMCPSetup(t *testing.T) {
 	if _, err := call("add_repository", map[string]any{"path": repo}); err == nil || !strings.Contains(err.Error(), "login_start") {
 		t.Errorf("a repository was added before logging in: %v", err)
 	}
-	if _, err := call("login_start", map[string]any{"email": "dev@example.com"}); err == nil || !strings.Contains(err.Error(), "policy") {
-		t.Errorf("login without agreeing: %v", err)
-	}
-	if p, _ := call("policy", nil); !strings.Contains(fmt.Sprint(p["dataPolicy"]), "Source code is never collected") ||
-		!strings.Contains(fmt.Sprint(p["setupActions"]), "a git hook (pre-push)") {
-		t.Errorf("policy = %v", p)
+	// Not agreed yet: the policy to show, and nothing sent.
+	if p, err := call("login_start", map[string]any{"email": "dev@example.com"}); err != nil || p["agreementNeeded"] != true ||
+		!strings.Contains(fmt.Sprint(p["dataPolicy"]), "Source code is never collected") ||
+		!strings.Contains(fmt.Sprint(p["setupActions"]), "a git hook (pre-push)") || hits.Load() != 0 {
+		t.Errorf("login without agreeing = %v, %v, %d requests", p, err, hits.Load())
 	}
 	s, err := call("login_start", map[string]any{"email": "Dev@Example.com", "agreed": true})
 	enter, _ := s["enterCode"].(map[string]any)
@@ -367,7 +375,7 @@ func TestMCPSetup(t *testing.T) {
 	if err != nil || v["loggedIn"] != true || v["newAccount"] != true || v["webLogin"] == nil || f.notified == nil || !*f.notified {
 		t.Fatalf("login_verify = %v, %v (notifications %v)", v, err, f.notified)
 	}
-	if again, _ := call("login_start", map[string]any{"email": "dev@example.com", "agreed": true}); again["loggedIn"] != true {
+	if again, _ := call("login_start", map[string]any{"email": "dev@example.com"}); again["loggedIn"] != true {
 		t.Errorf("logging in again = %v", again)
 	}
 	a, err := call("add_repository", map[string]any{"path": repo})
@@ -521,7 +529,9 @@ func TestMCPStatusMasksSyncError(t *testing.T) {
 // logged in (signed up only once the user agreed) or the work emails verified.
 func TestMCPGithub(t *testing.T) {
 	f := &fakeAline{}
-	ts := httptest.NewServer(f.handler())
+	var hits atomic.Int32 // requests aline.team got
+	h := f.handler()
+	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { hits.Add(1); h.ServeHTTP(w, r) }))
 	defer ts.Close()
 	t.Setenv("GITFOLIO_API_URL", ts.URL)
 	t.Setenv("GITFOLIO_LANG", "en")
@@ -541,8 +551,9 @@ func TestMCPGithub(t *testing.T) {
 	if _, err := call("github_check", nil); err == nil || !strings.Contains(err.Error(), "login_github") {
 		t.Errorf("a check with nothing under way: %v", err)
 	}
-	if _, err := call("login_github", map[string]any{}); err == nil || !strings.Contains(err.Error(), "policy") {
-		t.Errorf("login_github without agreeing: %v", err)
+	// "true" as a string is not an agreement.
+	if p, err := call("login_github", map[string]any{"agreed": "true"}); err != nil || p["agreementNeeded"] != true || hits.Load() != 0 {
+		t.Errorf("login_github without agreeing = %v, %v, %d requests", p, err, hits.Load())
 	}
 	if s, err := call("login_github", map[string]any{"agreed": true}); err != nil || s["userCode"] != "WDJB-MJHT" || s["verificationUri"] != "https://github.com/login/device" {
 		t.Fatalf("login_github = %v, %v", s, err)
