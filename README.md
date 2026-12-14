@@ -33,15 +33,10 @@ curl -fsSL https://aline.team/install.sh | sh
 irm https://aline.team/install.ps1 | iex
 ```
 
-- **With Homebrew:** `brew install Alineteam-Inc/tap/gitfolio` works as well.
-- **Needs `git`.** When it is missing, `gitfolio init` offers to install it.
-- **Checked download:** the install scripts check the SHA-256 checksum before installing.
-- **PDF portfolio:** needs Chrome, Edge or Chromium. Markdown needs nothing.
-- **Update:** `gitfolio update`. GitFolio also looks for a new release once a day and asks before updating.
+Or with Homebrew: `brew install Alineteam-Inc/tap/gitfolio`. The scripts check the download's SHA-256
+checksum before installing. `gitfolio update` installs a newer release.
 
-### With an AI coding tool (optional)
-
-Install the CLI first, then add the plugin:
+**With an AI coding tool** (optional), after the CLI:
 
 ```sh
 # Claude Code
@@ -53,11 +48,7 @@ codex plugin marketplace add Alineteam-Inc/GitFolio-CLI
 codex plugin add gitfolio@alineteam
 ```
 
-Then ask: *"Set up GitFolio for this repository."* (in Codex: *"Use GitFolio to set up GitFolio for this
-repository."*)
-
-Any other tool that runs MCP servers: add the command `gitfolio mcp`. The plugin's tools and skills are in
-[plugins/gitfolio](plugins/gitfolio).
+Other tools that run MCP servers: add the command `gitfolio mcp` ([plugins/gitfolio](plugins/gitfolio)).
 
 ## Get started
 
@@ -65,37 +56,29 @@ Any other tool that runs MCP servers: add the command `gitfolio mcp`. The plugin
 gitfolio init
 ```
 
-It takes you through four steps, and collects no commits until you finish them.
+1. Agree to the data policy.
+2. Log in with a code sent to your email (the first time, it signs you up).
+3. Choose repositories: those with your commits are all chosen; take out what you do not want collected.
+   GitFolio adds a git hook to each, on this computer only.
+4. Choose what goes out: what AI tools see, whether to sync after every push (default: no, local mode)
+   and whether to detect dependencies.
 
-1. **Read the data policy** and agree to it.
-2. **Log in** with a code sent to your email (new here? the same code signs you up).
-3. **Choose repositories.** You confirm which git emails are yours; the repositories with your commits in
-   your code folders are then listed, all chosen: take out what you do not want collected. GitFolio adds
-   a git hook to the chosen ones, on this computer only.
-4. **Choose what goes out:** what AI coding tools may see of the repositories, whether to sync with
-   aline.team after every push (no means local mode, the default), and whether to detect dependencies.
-
-Your profile on the web is at [aline.team/profile](https://aline.team/profile).
-
-With an AI tool, the plugin's `setup` skill takes the same four steps in conversation.
+Nothing is collected before you finish. With the plugin, ask *"Set up GitFolio for this repository"*
+instead (Codex: *"Use GitFolio to set up GitFolio for this repository"*). Your profile is at
+[aline.team/profile](https://aline.team/profile).
 
 ## Use it
 
 ```sh
-gitfolio portfolio    # your portfolio: Markdown to edit, or a PDF with charts (it asks which)
+gitfolio portfolio    # your portfolio as Markdown, or a PDF with charts (needs Chrome, Edge or Chromium)
 gitfolio stats        # your developer type and five scores
 gitfolio stack        # how long you used each language, framework and library
 gitfolio work         # what you did per repository, and how much of it with AI
 gitfolio status       # what GitFolio collected, per repository
 ```
 
-Or ask your AI tool, for example:
-
-- *"Write my career description for this job posting"* (paste it) — it asks a few questions per
-  project, then writes from GitFolio's numbers and your answers.
-- *"Write my tech stack career for my resume."*
-- *"Explain my developer type and how to read my scores."*
-- *"Why are my recent commits missing on aline.team?"*
+Or ask your AI tool: *"Write my career description for this job posting"* (paste it), *"Write my tech
+stack career for my resume"*, *"Explain my developer type."*
 
 ## What leaves your computer
 
@@ -221,13 +204,10 @@ curl -fsSL https://aline.team/install.sh | sh
 irm https://aline.team/install.ps1 | iex
 ```
 
-- **Homebrew로도 됩니다:** `brew install Alineteam-Inc/tap/gitfolio`
-- **`git`이 필요합니다.** 없으면 `gitfolio init`이 설치할지 묻습니다.
-- **검증된 설치:** 설치 스크립트는 SHA-256 체크섬을 확인한 뒤 설치합니다.
-- **PDF 포트폴리오:** Chrome·Edge·Chromium 중 하나가 필요합니다. Markdown은 필요 없습니다.
-- **업데이트:** `gitfolio update`. 하루 한 번 새 버전을 확인하고, 업데이트하기 전에 먼저 묻습니다.
+Homebrew로는 `brew install Alineteam-Inc/tap/gitfolio`. 설치 스크립트는 SHA-256 체크섬을 확인한 뒤 설치합니다.
+새 버전은 `gitfolio update`로 설치합니다.
 
-**AI 코딩 도구에 연결 (선택)** — CLI를 먼저 설치한 뒤 플러그인을 추가합니다.
+**AI 코딩 도구에 연결** (선택, CLI 설치 뒤):
 
 ```sh
 # Claude Code
@@ -239,10 +219,7 @@ codex plugin marketplace add Alineteam-Inc/GitFolio-CLI
 codex plugin add gitfolio@alineteam
 ```
 
-그다음 *"이 저장소에 GitFolio 설정해 줘"* 라고 요청합니다(Codex에서는 *"GitFolio로 이 저장소에 GitFolio 설정해 줘"*).
-
-MCP 서버를 쓰는 다른 도구에는 `gitfolio mcp` 명령을 추가하면 됩니다. 플러그인의 도구와 스킬은
-[plugins/gitfolio](plugins/gitfolio)에 있습니다.
+MCP 서버를 쓰는 다른 도구에는 `gitfolio mcp` 명령을 추가합니다([plugins/gitfolio](plugins/gitfolio)).
 
 ### 시작하기
 
@@ -250,35 +227,29 @@ MCP 서버를 쓰는 다른 도구에는 `gitfolio mcp` 명령을 추가하면 �
 gitfolio init
 ```
 
-네 단계로 진행하며, 끝내기 전에는 커밋을 수집하지 않습니다.
+1. 데이터 정책에 동의합니다.
+2. 이메일로 받은 코드로 로그인합니다(처음이면 같은 코드로 가입).
+3. 저장소를 고릅니다. 내 커밋이 있는 저장소가 모두 선택돼 있으니, 수집하지 않을 것만 빼면 됩니다.
+   고른 저장소에는 git 훅을 이 컴퓨터에만 추가합니다.
+4. 밖으로 나갈 것을 정합니다. AI 도구에 보일 범위, push할 때마다 동기화할지(기본: 아니요 = 로컬 모드),
+   의존성을 분석할지입니다.
 
-1. **데이터 정책을 읽고** 동의합니다.
-2. **로그인합니다.** 이메일로 받은 코드를 입력합니다(처음이면 같은 코드로 가입).
-3. **저장소를 고릅니다.** 어떤 git 이메일이 내 것인지 확인하면, 코드 폴더에서 내 커밋이 있는 저장소를 모두 선택한
-   채로 보여 줍니다. 수집하지 않을 것만 빼면 됩니다. 고른 저장소에는 git 훅을 이 컴퓨터에만 추가합니다.
-4. **밖으로 나갈 것을 정합니다.** AI 코딩 도구에 저장소를 어디까지 보일지, push할 때마다 aline.team과 동기화할지
-   (아니요 = 로컬 모드, 기본), 의존성을 분석할지입니다.
-
-웹 프로필은 [aline.team/profile](https://aline.team/profile)에서 봅니다.
-
-AI 도구에서는 플러그인의 `setup` 스킬이 같은 네 단계를 대화로 진행합니다.
+끝내기 전에는 아무것도 수집하지 않습니다. 플러그인을 쓰면 대신 *"이 저장소에 GitFolio 설정해 줘"*
+라고 요청합니다(Codex: *"GitFolio로 이 저장소에 GitFolio 설정해 줘"*). 웹 프로필은
+[aline.team/profile](https://aline.team/profile)에 있습니다.
 
 ### 쓰기
 
 ```sh
-gitfolio portfolio    # 포트폴리오: 고쳐 쓸 Markdown 또는 그래프가 든 PDF (형식을 물음)
+gitfolio portfolio    # 포트폴리오: Markdown 또는 그래프가 든 PDF (PDF는 Chrome·Edge·Chromium 필요)
 gitfolio stats        # 개발자 유형과 능력치 다섯 가지
 gitfolio stack        # 언어·프레임워크·라이브러리별 사용 기간
 gitfolio work         # 저장소별로 한 작업과 그중 AI와 함께 한 비율
 gitfolio status       # 저장소별로 모은 내용
 ```
 
-또는 AI 도구에 이렇게 요청합니다.
-
-- *"이 채용 공고에 맞춰 경력기술서 써 줘"*(공고 붙여넣기) — 프로젝트마다 몇 가지를 물은 뒤 GitFolio의 숫자와 내 답으로 씁니다.
-- *"이력서에 넣을 기술 스택 커리어 써 줘"*
-- *"내 개발자 유형과 점수를 설명해 줘"*
-- *"최근 커밋이 aline.team에 안 보이는 이유가 뭐야?"*
+또는 AI 도구에 요청합니다: *"이 채용 공고에 맞춰 경력기술서 써 줘"*(공고 붙여넣기), *"이력서에 넣을 기술 스택
+커리어 써 줘"*, *"내 개발자 유형을 설명해 줘"*
 
 ### 컴퓨터 밖으로 나가는 것
 
