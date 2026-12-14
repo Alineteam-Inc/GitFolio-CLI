@@ -24,18 +24,16 @@ languages and frameworks, what kind of work it was, and how much of it you did w
 ## Install
 
 ```sh
-# macOS 13 or later (Linux too, with Homebrew)
-brew install Alineteam-Inc/tap/gitfolio
-
-# Linux, or macOS without Homebrew
-curl -fsSL https://raw.githubusercontent.com/Alineteam-Inc/GitFolio-CLI/main/install.sh | sh
+# macOS 13 or later, Linux
+curl -fsSL https://aline.team/install.sh | sh
 ```
 
 ```powershell
 # Windows (PowerShell)
-irm https://raw.githubusercontent.com/Alineteam-Inc/GitFolio-CLI/main/install.ps1 | iex
+irm https://aline.team/install.ps1 | iex
 ```
 
+- **With Homebrew:** `brew install Alineteam-Inc/tap/gitfolio` works as well.
 - **Needs `git`.** When it is missing, `gitfolio init` offers to install it.
 - **Checked download:** the install scripts check the SHA-256 checksum before installing.
 - **PDF portfolio:** needs Chrome, Edge or Chromium. Markdown needs nothing.
@@ -214,18 +212,16 @@ Releases up to v0.4.1 were published under MIT.
 ### 설치
 
 ```sh
-# macOS 13 이상 (Linux도 Homebrew가 있으면)
-brew install Alineteam-Inc/tap/gitfolio
-
-# Linux, 또는 Homebrew가 없는 macOS
-curl -fsSL https://raw.githubusercontent.com/Alineteam-Inc/GitFolio-CLI/main/install.sh | sh
+# macOS 13 이상, Linux
+curl -fsSL https://aline.team/install.sh | sh
 ```
 
 ```powershell
 # Windows (PowerShell)
-irm https://raw.githubusercontent.com/Alineteam-Inc/GitFolio-CLI/main/install.ps1 | iex
+irm https://aline.team/install.ps1 | iex
 ```
 
+- **Homebrew로도 됩니다:** `brew install Alineteam-Inc/tap/gitfolio`
 - **`git`이 필요합니다.** 없으면 `gitfolio init`이 설치할지 묻습니다.
 - **검증된 설치:** 설치 스크립트는 SHA-256 체크섬을 확인한 뒤 설치합니다.
 - **PDF 포트폴리오:** Chrome·Edge·Chromium 중 하나가 필요합니다. Markdown은 필요 없습니다.

@@ -1,7 +1,7 @@
 #!/bin/sh
 # GitFolio installer for macOS and Linux — https://github.com/Alineteam-Inc/GitFolio-CLI
 #
-#   curl -fsSL https://raw.githubusercontent.com/Alineteam-Inc/GitFolio-CLI/main/install.sh | sh
+#   curl -fsSL https://aline.team/install.sh | sh
 #
 # Downloads the release for this OS and CPU over HTTPS, verifies its SHA-256 checksum against the
 # release's checksums.txt and refuses to install on any mismatch.
